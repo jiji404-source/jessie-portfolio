@@ -18,4 +18,4 @@ Plain HTML, CSS, and JavaScript. No frameworks and no build step. Hosted on Verc
 
 ## Contact
 
-[LinkedIn](https://www.linkedin.com/in/jessiegadson/) | jessie.gadson@gmail.com
+[LinkedIn](https://www.linkedin.com/in/jessiegadson/) 
