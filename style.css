@@ -238,5 +238,6 @@ a.row:hover .c, a.row:hover .d { color: #fff; }
 
 /* iPhone and iPad Safari can show a sliver of the page above the pinned nav while its toolbars move. This black block covers it. */
 @media (hover: none) and (pointer: coarse) {
+  .nav { -webkit-transform: translate3d(0, 0, 0); transform: translate3d(0, 0, 0); will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
   .nav::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 160px; background: #000; pointer-events: none; }
 }
