@@ -121,6 +121,25 @@
     over();
   }
 
+  // iPhone and iPad: pin the nav with position: fixed once it reaches the top. Safari keeps fixed elements steadier than sticky ones while its toolbars move.
+  var home = document.querySelector('.nav.home');
+  if (home && matchMedia('(hover: none) and (pointer: coarse)').matches) {
+    var slot = document.createElement('div');
+    slot.style.display = 'flow-root';
+    home.parentNode.insertBefore(slot, home);
+    slot.appendChild(home);
+    var pin = function () {
+      var edge = matchMedia('(max-width: 809.98px)').matches ? 8 : 19;
+      var on = slot.getBoundingClientRect().top <= edge;
+      if (on === home.classList.contains('pinned')) return;
+      slot.style.height = on ? slot.offsetHeight + 'px' : '';
+      home.classList.toggle('pinned', on);
+    };
+    addEventListener('scroll', pin, { passive: true });
+    addEventListener('resize', pin);
+    pin();
+  }
+
   // Copy Email
   document.querySelectorAll('.copy').forEach(function (b) {
     var timer;
